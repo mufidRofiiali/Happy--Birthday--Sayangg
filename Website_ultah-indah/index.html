@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun, Sayang ❤️</title>
+
+    <!-- Google Fonts: Playfair Display, Great Vibes, & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        blush: '#fce4ec',
+                        cream: '#fffaf5',
+                        rosegold: '#d4a373',
+                        dustyrose: '#b56576',
+                        burgundy: '#6d3b47',
+                        softpink: '#f8d7e3'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #fff5f7 0%, #fce4ec 45%, #f9e6ec 100%);
+            color: #6d3b47;
+            overflow-x: hidden;
+        }
+
+        /* Background Canvas (Floating Hearts & Bokeh) */
+        #bg-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Soft Glassmorphism */
+        .glass {
+            background: rgba(255, 250, 245, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 14px 38px rgba(109, 59, 71, 0.08);
+        }
+
+        /* Wax Seal Pulse */
+        @keyframes waxPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(181, 101, 118, 0.55); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 18px rgba(181, 101, 118, 0); }
+        }
+        .wax-seal-btn { animation: waxPulse 2.4s infinite ease-in-out; }
+
+        /* Vinyl Spin */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-spinning { animation: spinSlow 4s linear infinite; }
+
+        /* Equalizer Bars */
+        @keyframes eqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 14px; }
+        }
+        .eq-bar {
+            width: 3px;
+            background: #b56576;
+            border-radius: 99px;
+            height: 4px;
+            transition: height 0.2s ease;
+        }
+        .eq-playing .eq-bar:nth-child(1) { animation: eqBar 0.7s infinite ease-in-out; }
+        .eq-playing .eq-bar:nth-child(2) { animation: eqBar 0.9s infinite 0.15s ease-in-out; }
+        .eq-playing .eq-bar:nth-child(3) { animation: eqBar 0.6s infinite 0.3s ease-in-out; }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Polaroid */
+        .polaroid {
+            transition: transform 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+        }
+        .polaroid:hover {
+            transform: translateY(-10px) rotate(0deg) scale(1.03) !important;
+            box-shadow: 0 22px 38px rgba(109, 59, 71, 0.18);
+            z-index: 20;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card { perspective: 1000px; }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            inset: 0;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back { transform: rotateY(180deg); }
+
+        /* Letter Expand */
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 1s ease, opacity 0.8s ease;
+        }
+        .letter-open .letter-content {
+            max-height: 1200px;
+            opacity: 1;
+        }
+
+        /* Wish Jar Shake */
+        @keyframes jarShake {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            20% { transform: rotate(-10deg) scale(1.05); }
+            40% { transform: rotate(10deg) scale(1.05); }
+            60% { transform: rotate(-8deg) scale(1.03); }
+            80% { transform: rotate(8deg) scale(1.03); }
+        }
+        .jar-shaking { animation: jarShake 0.55s ease-in-out; }
+
+        /* Coupon Claimed Stamp */
+        .coupon-card.claimed {
+            opacity: 0.8;
+            background: rgba(255, 250, 245, 0.52);
+        }
+        .coupon-stamp {
+            display: none;
+            transform: rotate(-12deg);
+        }
+        .coupon-card.claimed .coupon-stamp {
+            display: inline-block;
+        }
+
+        /* Candle Flame & Smoke */
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1) rotate(-2deg); opacity: 1; }
+            25% { transform: translateX(-50%) scale(1.08, 0.94) rotate(2deg); opacity: 0.9; }
+            50% { transform: translateX(-50%) scale(0.95, 1.08) rotate(-1deg); opacity: 1; }
+            75% { transform: translateX(-50%) scale(1.05, 0.96) rotate(3deg); opacity: 0.92; }
+        }
+        .flame {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            width: 13px;
+            height: 22px;
+            background: radial-gradient(ellipse at bottom, #fff7cc 0%, #ffb703 45%, #fb8500 85%, transparent 100%);
+            border-radius: 50% 50% 35% 35%;
+            transform: translateX(-50%);
+            animation: flicker 0.9s infinite ease-in-out;
+            box-shadow: 0 0 18px 4px rgba(255, 183, 3, 0.55);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .flame.extinguished {
+            opacity: 0;
+            transform: translateX(-50%) scale(0.2);
+            animation: none;
+        }
+        @keyframes smokeRise {
+            0% { opacity: 0.75; transform: translate(-50%, 0) scale(0.6); }
+            100% { opacity: 0; transform: translate(-50%, -46px) scale(2.2); }
+        }
+        .smoke {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: rgba(180, 165, 170, 0.65);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .smoke.puff { animation: smokeRise 1.6s ease-out forwards; }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            z-index: 9999;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #fffaf5; }
+        ::-webkit-scrollbar-thumb { background: #e2b8c3; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b56576; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-dustyrose/20 selection:text-burgundy">
+
+    <!-- Background Particles Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Local Playlist HTML5 Audio Element -->
+    <audio id="bg-audio" preload="metadata"></audio>
+
+    <!-- 1. OPENING OVERLAY -->
+    <div id="opening-overlay" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-[#fff5f7] via-[#fce4ec] to-[#f6d5e0] transition-all duration-1000 ease-in-out">
+        <div class="glass max-w-md w-full rounded-[2rem] p-8 sm:p-10 text-center relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-32 h-32 bg-rosegold/20 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-12 -right-12 w-36 h-36 bg-dustyrose/20 rounded-full blur-2xl"></div>
+
+            <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-2">Untuk <span class="js-partner-name">Sayangku</span></p>
+            <h1 class="font-serif text-2xl sm:text-3xl font-semibold text-burgundy leading-snug mb-3">
+                Ada kejutan kecil untuk hari spesialmu...
+            </h1>
+            <p class="text-sm sm:text-base text-burgundy/75 mb-8 leading-relaxed">
+                Nyalakan volume sedikit ya, dan siapkan senyum terbaikmu sebelum membuka halaman ini.
+            </p>
+
+            <button id="open-surprise-btn" class="wax-seal-btn inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-dustyrose to-burgundy text-cream font-medium px-8 py-4 rounded-full shadow-lg hover:brightness-110 transition-all cursor-pointer">
+                <span>Buka Kejutan</span>
+                <span class="text-lg">💌</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. FLOATING TOP GLASS PILL NAVIGATION -->
+    <header class="fixed top-4 inset-x-0 z-30 flex justify-center px-3 sm:px-4 pointer-events-none">
+        <nav class="glass pointer-events-auto rounded-full px-2.5 sm:px-5 py-2 flex items-center gap-1 sm:gap-3 overflow-x-auto max-w-full shadow-md border border-white/80">
+            <a href="#hero" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Beranda</a>
+            <a href="#timeline" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Cerita</a>
+            <a href="#surat-cinta" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Surat</a>
+            <a href="#galeri" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Galeri</a>
+            <a href="#video-kita" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Video</a>
+            <a href="#alasan" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Alasan</a>
+            <a href="#kue" class="text-[11px] sm:text-xs font-medium text-burgundy/80 hover:text-burgundy hover:bg-dustyrose/10 px-2.5 py-1.5 rounded-full transition-colors whitespace-nowrap">Kue 🎂</a>
+        </nav>
+    </header>
+
+    <!-- 3. FLOATING PERSONALIZE BUTTON (Bottom-Left) -->
+    <button onclick="openSettings()" title="Ubah Nama" class="fixed bottom-4 left-4 sm:bottom-5 sm:left-5 z-40 glass w-11 h-11 rounded-full flex items-center justify-center text-burgundy hover:scale-105 transition-transform shadow-lg cursor-pointer">
+        ✏️
+    </button>
+
+    <!-- MODAL PERSONALISASI -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy/30 backdrop-blur-sm">
+        <div class="glass max-w-sm w-full rounded-3xl p-6 sm:p-8 relative">
+            <button onclick="closeSettings()" class="absolute top-4 right-4 text-burgundy/60 hover:text-burgundy text-xl cursor-pointer">✕</button>
+            <h3 class="font-serif text-2xl font-semibold text-burgundy mb-1">Personalisasi</h3>
+            <p class="text-xs text-burgundy/70 mb-5">Otomatis tersimpan di browser ini.</p>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-medium text-burgundy mb-1">Nama Pacar</label>
+                    <input id="input-partner" type="text" placeholder="Contoh: Nadia" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-rosegold/40 text-sm focus:outline-none focus:ring-2 focus:ring-dustyrose/40">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-burgundy mb-1">Nama Panggilanmu</label>
+                    <input id="input-sender" type="text" placeholder="Contoh: Aku" class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-rosegold/40 text-sm focus:outline-none focus:ring-2 focus:ring-dustyrose/40">
+                </div>
+                <button onclick="saveSettings()" class="w-full py-3 rounded-xl bg-gradient-to-r from-dustyrose to-burgundy text-cream font-medium text-sm shadow-md hover:brightness-110 transition-all cursor-pointer">
+                    Simpan Perubahan ❤️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL (Foto & Video Permanen) -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-burgundy/85 backdrop-blur-md" onclick="closeLightbox()">
+        <div class="relative max-w-3xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="self-end mb-3 px-4 py-1.5 rounded-full bg-cream/90 text-burgundy hover:bg-cream text-xs sm:text-sm font-semibold shadow cursor-pointer">✕ Tutup</button>
+            <img id="lightbox-img" src="" alt="Preview Kenangan" class="hidden max-h-[72vh] w-auto rounded-2xl shadow-2xl border-4 border-cream/90 object-contain">
+            <video id="lightbox-video" controls playsinline class="hidden max-h-[72vh] w-full rounded-2xl shadow-2xl border-4 border-cream/90 bg-black"></video>
+            <p id="lightbox-caption" class="font-script text-3xl text-cream mt-4 text-center"></p>
+        </div>
+    </div>
+
+    <!-- 4. FLOATING VINYL MUSIC PLAYER (Bottom-Right) -->
+    <div id="music-player" class="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 glass rounded-full pl-2 pr-3 sm:pr-3.5 py-2 flex items-center gap-2 sm:gap-3 shadow-lg border border-white/85">
+        <div id="vinyl-disc" onclick="toggleMusic()" class="w-10 h-10 rounded-full bg-gradient-to-tr from-[#3a2027] via-[#6d3b47] to-[#2b171c] flex items-center justify-center shadow-inner relative shrink-0 cursor-pointer">
+            <div class="w-3.5 h-3.5 rounded-full bg-rosegold border-2 border-cream"></div>
+        </div>
+
+        <div class="hidden sm:flex flex-col mr-1">
+            <div class="flex items-center gap-2">
+                <span id="track-title" class="text-xs font-semibold text-burgundy leading-tight">Lagu Kenangan 1</span>
+                <div id="eq-bars" class="flex items-end gap-0.5 h-3.5">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                </div>
+            </div>
+            <span id="music-status" class="text-[10px] text-burgundy/60 leading-tight">Playlist Lokal • Jeda</span>
+        </div>
+
+        <button onclick="switchTrack()" title="Ganti Lagu" class="w-7 h-7 rounded-full hover:bg-dustyrose/15 text-burgundy flex items-center justify-center transition-colors text-xs cursor-pointer">
+            ⏭
+        </button>
+
+        <button id="toggle-music-btn" onclick="toggleMusic()" aria-label="Putar atau Jeda Musik" class="w-8 h-8 rounded-full bg-dustyrose/15 hover:bg-dustyrose/25 text-burgundy flex items-center justify-center transition-colors cursor-pointer">
+            <svg id="icon-play" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="icon-pause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+
+        <button id="toggle-mute-btn" onclick="toggleMute()" aria-label="Bisukan Musik" class="w-7 h-7 rounded-full hover:bg-dustyrose/15 text-burgundy/80 flex items-center justify-center transition-colors cursor-pointer">
+            <svg id="icon-vol-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+            <svg id="icon-vol-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg>
+        </button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <main class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 pb-24">
+
+        <!-- 5. HERO SECTION (Foto Permanen) -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center pt-24 pb-16">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-white/75 border border-dustyrose/25 text-dustyrose text-xs font-semibold tracking-widest uppercase mb-5 shadow-sm">
+                Hari Paling Spesial
+            </span>
+            <p class="font-script text-4xl sm:text-5xl text-dustyrose mb-2">Happy Birthday</p>
+            <h1 class="font-serif text-4xl sm:text-6xl font-bold text-burgundy leading-tight mb-4">
+                Selamat Ulang Tahun, <br class="sm:hidden"><span class="js-partner-name">Sayang</span>!
+            </h1>
+            <p class="max-w-xl text-burgundy/80 text-sm sm:text-base leading-relaxed mb-10">
+                Terima kasih telah lahir ke dunia dan membawa begitu banyak warna, tawa, serta kehangatan ke dalam hidupku. Hari ini seluruh semesta ikut merayakan kehadiranmu.
+            </p>
+
+            <!-- Arched Hero Photo (Permanen) -->
+            <div class="relative group cursor-pointer" onclick="openMediaLightbox('image', document.getElementById('hero-photo-img').src, 'Foto Favorit Kita')">
+                <div class="w-64 h-80 sm:w-72 sm:h-96 rounded-t-full rounded-b-3xl p-2.5 bg-white/85 shadow-xl border border-rosegold/40 transition-transform duration-500 group-hover:scale-[1.02]">
+                    <div class="w-full h-full rounded-t-full rounded-b-2xl overflow-hidden relative bg-gradient-to-br from-[#f8d7e3] via-[#fce4ec] to-[#f1d4c3]">
+                        <img id="hero-photo-img" src="" alt="Foto Spesial Kita" class="w-full h-full object-cover">
+                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-burgundy/65 via-burgundy/25 to-transparent p-4 text-cream opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 text-xs font-medium">
+                            <span>🔍</span>
+                            <span>Lihat Foto</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#timeline" class="mt-12 inline-flex flex-col items-center text-dustyrose/80 hover:text-burgundy transition-colors animate-bounce">
+                <span class="text-xs tracking-wider uppercase mb-1">Gulir ke bawah</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+        </section>
+
+        <!-- 6. ROMANTIC TIMELINE ("Jejak Cerita Kita") -->
+        <section id="timeline" class="py-16 sm:py-24 reveal">
+            <div class="text-center mb-12">
+                <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-1">Perjalanan Indah</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy">Jejak Cerita Kita</h2>
+            </div>
+
+            <div class="relative max-w-2xl mx-auto pl-6 sm:pl-8 border-l-2 border-rosegold/40 space-y-8">
+                <div class="relative glass rounded-2xl p-5 sm:p-6">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-dustyrose border-4 border-cream shadow-sm"></span>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-dustyrose">Babak 01</span>
+                    <h3 class="font-serif text-xl font-semibold text-burgundy mt-1">Awal Bertemu</h3>
+                    <p class="text-sm text-burgundy/80 mt-2 leading-relaxed">Hari biasa yang tiba-tiba berubah jadi awal dari cerita paling indah dalam hidupku.</p>
+                </div>
+
+                <div class="relative glass rounded-2xl p-5 sm:p-6">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-rosegold border-4 border-cream shadow-sm"></span>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-dustyrose">Babak 02</span>
+                    <h3 class="font-serif text-xl font-semibold text-burgundy mt-1">Obrolan Pertama yang Tak Berujung</h3>
+                    <p class="text-sm text-burgundy/80 mt-2 leading-relaxed">Dari hal receh sampai cerita masa depan, rasanya waktu selalu berjalan terlalu cepat saat bicara denganmu.</p>
+                </div>
+
+                <div class="relative glass rounded-2xl p-5 sm:p-6">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-dustyrose border-4 border-cream shadow-sm"></span>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-dustyrose">Babak 03</span>
+                    <h3 class="font-serif text-xl font-semibold text-burgundy mt-1">Jatuh Cinta Setiap Hari</h3>
+                    <p class="text-sm text-burgundy/80 mt-2 leading-relaxed">Bukan hanya karena hal besar, tapi karena caramu tertawa, peduli, dan selalu membuatku merasa pulang.</p>
+                </div>
+
+                <div class="relative glass rounded-2xl p-5 sm:p-6">
+                    <span class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-burgundy border-4 border-cream shadow-sm"></span>
+                    <span class="text-[11px] font-semibold uppercase tracking-widest text-dustyrose">Babak 04</span>
+                    <h3 class="font-serif text-xl font-semibold text-burgundy mt-1">Hari Ini & Selamanya</h3>
+                    <p class="text-sm text-burgundy/80 mt-2 leading-relaxed">Selamat ulang tahun sayang. Semoga masih banyak ulang tahun berikutnya yang kita rayakan berdua.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. INTERACTIVE LOVE LETTER -->
+        <section id="surat-cinta" class="py-16 sm:py-24 reveal">
+            <div class="text-center mb-10">
+                <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-1">Dari Lubuk Hati</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy">Sebuah Surat Kecil Untukmu</h2>
+            </div>
+
+            <div id="letter-card" class="glass max-w-2xl mx-auto rounded-3xl p-6 sm:p-10 text-center cursor-pointer transition-all hover:shadow-xl" onclick="toggleLetter()">
+                <div class="flex flex-col items-center">
+                    <div id="envelope-icon" class="w-16 h-16 rounded-full bg-dustyrose/15 text-3xl flex items-center justify-center mb-4 transition-transform duration-500">
+                        💌
+                    </div>
+                    <h3 class="font-serif text-xl sm:text-2xl text-burgundy font-medium mb-1">Pesan Spesial Ulang Tahun</h3>
+                    <p id="letter-hint" class="text-xs sm:text-sm text-dustyrose font-medium">Klik amplop ini untuk membuka segel & membaca suratnya</p>
+                </div>
+
+                <div class="letter-content text-left mt-6 pt-6 border-t border-rosegold/30 text-burgundy/85 text-sm sm:text-base leading-relaxed space-y-4">
+                    <p class="font-serif italic text-lg text-burgundy">Hai <span class="js-partner-name">sayangku</span>,</p>
+                    <p>
+                        Selamat ulang tahun ya. Di hari yang indah ini, aku cuma mau bilang betapa bersyukurnya aku bisa mengenalmu, tertawa bersamamu, dan melewati banyak cerita kecil maupun besar di sisimu.
+                    </p>
+                    <p>
+                        Kamu adalah rumah yang selalu membuatku merasa tenang, sekaligus alasan kenapa hari-hari biasa bisa terasa begitu luar biasa. Terima kasih sudah selalu sabar, perhatian, dan jadi dirimu sendiri yang begitu mengagumkan.
+                    </p>
+                    <p>
+                        Di usia yang baru ini, doaku sederhana: semoga kamu selalu diberi kesehatan, kebahagiaan yang melimpah, kemudahan di setiap langkahmu, dan semoga satu per satu mimpimu bisa terwujud dengan indah. Aku akan selalu ada di sini, mendukungmu dan merayakan setiap pencapaianmu.
+                    </p>
+                    <p class="font-script text-3xl text-dustyrose text-right pt-2">
+                        Dengan segenap cinta,<br><span class="js-sender-name">Pasanganmu</span> ❤️
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. POLAROID MEMORY GALLERY (Foto Permanen + Lightbox) -->
+        <section id="galeri" class="py-16 sm:py-24 reveal">
+            <div class="text-center mb-12">
+                <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-1">Jejak Cerita Kita</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy mb-2">Galeri Kenangan</h2>
+                <p class="text-xs sm:text-sm text-burgundy/70">Klik setiap foto Polaroid untuk melihat tampilan layar penuh</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <!-- Polaroid 1 -->
+                <div class="polaroid bg-white p-3.5 pb-6 rounded-xl shadow-md -rotate-2 cursor-pointer relative group" onclick="openMediaLightbox('image', document.getElementById('p1-img').src, MEDIA_CONFIG.polaroids[0].caption)">
+                    <span class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-cream/90 text-burgundy text-xs shadow opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center">🔍</span>
+                    <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#fce4ec] to-[#f3d1dc] relative mb-4">
+                        <img id="p1-img" src="" alt="Momen Pertama Kita" class="w-full h-full object-cover">
+                    </div>
+                    <p id="p1-caption" class="font-script text-2xl text-center text-burgundy">Momen Pertama Kita</p>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div class="polaroid bg-white p-3.5 pb-6 rounded-xl shadow-md rotate-2 cursor-pointer relative group" onclick="openMediaLightbox('image', document.getElementById('p2-img').src, MEDIA_CONFIG.polaroids[1].caption)">
+                    <span class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-cream/90 text-burgundy text-xs shadow opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center">🔍</span>
+                    <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#fff0e6] to-[#f4d7c6] relative mb-4">
+                        <img id="p2-img" src="" alt="Tawa Favoritku" class="w-full h-full object-cover">
+                    </div>
+                    <p id="p2-caption" class="font-script text-2xl text-center text-burgundy">Tawa Favoritku</p>
+                </div>
+
+                <!-- Polaroid 3 -->
+                <div class="polaroid bg-white p-3.5 pb-6 rounded-xl shadow-md -rotate-1 cursor-pointer relative group" onclick="openMediaLightbox('image', document.getElementById('p3-img').src, MEDIA_CONFIG.polaroids[2].caption)">
+                    <span class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-cream/90 text-burgundy text-xs shadow opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center">🔍</span>
+                    <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#f9e6ec] to-[#e6c3ce] relative mb-4">
+                        <img id="p3-img" src="" alt="Kencan Sederhana" class="w-full h-full object-cover">
+                    </div>
+                    <p id="p3-caption" class="font-script text-2xl text-center text-burgundy">Kencan Sederhana</p>
+                </div>
+
+                <!-- Polaroid 4 -->
+                <div class="polaroid bg-white p-3.5 pb-6 rounded-xl shadow-md rotate-3 cursor-pointer relative group" onclick="openMediaLightbox('image', document.getElementById('p4-img').src, MEDIA_CONFIG.polaroids[3].caption)">
+                    <span class="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-cream/90 text-burgundy text-xs shadow opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity flex items-center justify-center">🔍</span>
+                    <div class="aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-[#f7e7dc] to-[#e7c7b0] relative mb-4">
+                        <img id="p4-img" src="" alt="Hari Tak Terlupakan" class="w-full h-full object-cover">
+                    </div>
+                    <p id="p4-caption" class="font-script text-2xl text-center text-burgundy">Hari Tak Terlupakan</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. COUPLE VIDEO MEMORIES (Video Permanen) -->
+        <section id="video-kita" class="py-16 sm:py-24 reveal">
+            <div class="text-center mb-12">
+                <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-1">Potongan Gambar Bergerak</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy mb-2">Video Kenangan Kita</h2>
+                <p class="text-xs sm:text-sm text-burgundy/70">Putar langsung di kartu atau buka layar penuh lewat tombol perbesar</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Video 1 -->
+                <div class="glass rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-video rounded-2xl overflow-hidden bg-burgundy/10 border border-white/80 mb-4 relative">
+                            <video id="vid-1" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                        </div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 id="vid-1-title" class="font-serif text-xl font-semibold text-burgundy">Cuplikan Hari Bahagia Kita</h3>
+                                <p id="vid-1-desc" class="text-xs sm:text-sm text-burgundy/75 mt-1 leading-relaxed">Potongan tawa dan cerita terbaik kita berdua.</p>
+                            </div>
+                            <button type="button" onclick="openMediaLightbox('video', MEDIA_CONFIG.videos[0].src, MEDIA_CONFIG.videos[0].title, MEDIA_CONFIG.videos[0].poster)" title="Buka Layar Penuh" class="shrink-0 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-burgundy text-xs font-medium border border-rosegold/30 shadow-sm transition cursor-pointer">
+                                🔍 Layar Penuh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Video 2 -->
+                <div class="glass rounded-3xl p-4 sm:p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="aspect-video rounded-2xl overflow-hidden bg-burgundy/10 border border-white/80 mb-4 relative">
+                            <video id="vid-2" controls playsinline preload="metadata" class="w-full h-full object-cover"></video>
+                        </div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h3 id="vid-2-title" class="font-serif text-xl font-semibold text-burgundy">Langkah Kecil Menuju Selamanya</h3>
+                                <p id="vid-2-desc" class="text-xs sm:text-sm text-burgundy/75 mt-1 leading-relaxed">Setiap detik bersamamu selalu ingin kuulang lagi.</p>
+                            </div>
+                            <button type="button" onclick="openMediaLightbox('video', MEDIA_CONFIG.videos[1].src, MEDIA_CONFIG.videos[1].title, MEDIA_CONFIG.videos[1].poster)" title="Buka Layar Penuh" class="shrink-0 px-3 py-1.5 rounded-full bg-white/80 hover:bg-white text-burgundy text-xs font-medium border border-rosegold/30 shadow-sm transition cursor-pointer">
+                                🔍 Layar Penuh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. 3D FLIP CARDS ("Alasan Aku Sayang Kamu") -->
+        <section id="alasan" class="py-16 sm:py-24 reveal">
+            <div class="text-center mb-12">
+                <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-1">Hal-Hal Kecil yang Besar Artinya</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy mb-2">Alasan Aku Sayang Kamu</h2>
+                <p class="text-xs sm:text-sm text-burgundy/70">Klik setiap kartu untuk membaliknya</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="flip-card h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6">
+                            <span class="text-3xl mb-3">🌸</span>
+                            <h3 class="font-serif text-lg font-semibold text-burgundy">Senyummu</h3>
+                            <p class="text-xs text-dustyrose mt-2">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-dustyrose to-burgundy text-cream flex items-center justify-center p-6 shadow-lg">
+                            <p class="text-sm leading-relaxed">Satu senyummu saja sudah cukup untuk mencairkan lelahku setelah seharian beraktivitas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6">
+                            <span class="text-3xl mb-3">🤍</span>
+                            <h3 class="font-serif text-lg font-semibold text-burgundy">Ketulusan Hatimu</h3>
+                            <p class="text-xs text-dustyrose mt-2">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-dustyrose to-burgundy text-cream flex items-center justify-center p-6 shadow-lg">
+                            <p class="text-sm leading-relaxed">Cara kamu peduli dan memperlakukan orang-orang di sekitarmu selalu bikin aku kagum.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6">
+                            <span class="text-3xl mb-3">🏡</span>
+                            <h3 class="font-serif text-lg font-semibold text-burgundy">Rasa Nyaman</h3>
+                            <p class="text-xs text-dustyrose mt-2">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-dustyrose to-burgundy text-cream flex items-center justify-center p-6 shadow-lg">
+                            <p class="text-sm leading-relaxed">Bersamamu aku bisa menjadi diri sendiri tanpa perlu berpura-pura. Kamu seperti rumah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6">
+                            <span class="text-3xl mb-3">✨</span>
+                            <h3 class="font-serif text-lg font-semibold text-burgundy">Semangat & Mimpimu</h3>
+                            <p class="text-xs text-dustyrose mt-2">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-dustyrose to-burgundy text-cream flex items-center justify-center p-6 shadow-lg">
+                            <p class="text-sm leading-relaxed">Melihatmu berjuang meraih cita-cita selalu menginspirasiku untuk ikut tumbuh lebih baik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6">
+                            <span class="text-3xl mb-3">🫶</span>
+                            <h3 class="font-serif text-lg font-semibold text-burgundy">Kesabaranmu</h3>
+                            <p class="text-xs text-dustyrose mt-2">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-dustyrose to-burgundy text-cream flex items-center justify-center p-6 shadow-lg">
+                            <p class="text-sm leading-relaxed">Terima kasih sudah selalu mendengarkan, memahami, dan menggenggam tanganku di berbagai situasi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card h-52 cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front glass flex flex-col items-center justify-center p-6">
+                            <span class="text-3xl mb-3">🌙</span>
+                            <h3 class="font-serif text-lg font-semibold text-burgundy">Masa Depan Bersama</h3>
+                            <p class="text-xs text-dustyrose mt-2">Klik untuk membuka</p>
+                        </div>
+                        <div class="flip-card-back bg-gradient-to-br from-dustyrose to-burgundy text-cream flex items-center justify-center p-6 shadow-lg">
+                            <p class="text-sm leading-relaxed">Setiap rencana ke depan terasa jauh lebih indah karena ada namamu di dalamnya.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. WISH JAR & LOVE COUPONS -->
+        <section id="kejutan-ekstra" class="py-16 sm:py-24 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                <!-- Wish Jar -->
+                <div class="glass rounded-3xl p-6 sm:p-8 text-center">
+                    <p class="font-script text-3xl text-dustyrose mb-1">Toples Harapan</p>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-burgundy mb-2">Ambil Satu Doa & Pesan</h2>
+                    <p class="text-xs sm:text-sm text-burgundy/75 mb-6">Klik toplesnya untuk mengambil catatan kecil spesial di hari ulang tahunmu.</p>
+
+                    <div id="wish-jar" onclick="pullWish()" class="w-28 h-32 mx-auto rounded-b-3xl rounded-t-xl bg-gradient-to-b from-white/90 to-softpink/80 border-2 border-rosegold/50 shadow-md flex flex-col items-center justify-center cursor-pointer hover:scale-105 transition-transform relative mb-6">
+                        <div class="w-24 h-4 -mt-6 mb-2 rounded-md bg-rosegold/80 border border-cream"></div>
+                        <span class="text-3xl">🫙</span>
+                        <span class="text-[11px] font-semibold text-burgundy mt-1">Klik Aku</span>
+                    </div>
+
+                    <div id="wish-display" class="min-h-[84px] bg-white/80 rounded-2xl p-4 border border-rosegold/30 flex items-center justify-center text-sm text-burgundy italic">
+                        Belum ada catatan yang diambil. Klik toples di atas ya ✨
+                    </div>
+                </div>
+
+                <!-- Love Coupons -->
+                <div class="glass rounded-3xl p-6 sm:p-8">
+                    <div class="text-center mb-6">
+                        <p class="font-script text-3xl text-dustyrose mb-1">Hadiah Spesial</p>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-burgundy">Kupon Cinta Untukmu</h2>
+                        <p class="text-xs text-burgundy/70 mt-1">Klik kupon untuk menandainya sudah diklaim</p>
+                    </div>
+
+                    <div class="space-y-3.5">
+                        <div onclick="toggleCoupon(this)" class="coupon-card bg-white/80 border-2 border-dashed border-rosegold/60 rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer transition hover:border-dustyrose">
+                            <div>
+                                <h3 class="font-serif font-semibold text-burgundy text-base">🎟️ Bebas Pilih Tempat Makan</h3>
+                                <p class="text-xs text-burgundy/75 mt-0.5">Berlaku untuk kuliner atau kafe favoritmu pilihanmu sendiri.</p>
+                            </div>
+                            <span class="coupon-stamp shrink-0 px-2.5 py-1 rounded-md border-2 border-dustyrose text-dustyrose text-[10px] font-bold uppercase tracking-wider">Diklaim</span>
+                        </div>
+
+                        <div onclick="toggleCoupon(this)" class="coupon-card bg-white/80 border-2 border-dashed border-rosegold/60 rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer transition hover:border-dustyrose">
+                            <div>
+                                <h3 class="font-serif font-semibold text-burgundy text-base">🎟️ Maraton Film & Camilan</h3>
+                                <p class="text-xs text-burgundy/75 mt-0.5">Satu sesi nonton film pilihanmu lengkap dengan camilan kesukaan.</p>
+                            </div>
+                            <span class="coupon-stamp shrink-0 px-2.5 py-1 rounded-md border-2 border-dustyrose text-dustyrose text-[10px] font-bold uppercase tracking-wider">Diklaim</span>
+                        </div>
+
+                        <div onclick="toggleCoupon(this)" class="coupon-card bg-white/80 border-2 border-dashed border-rosegold/60 rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer transition hover:border-dustyrose">
+                            <div>
+                                <h3 class="font-serif font-semibold text-burgundy text-base">🎟️ Pelukan & Dukungan Penuh</h3>
+                                <p class="text-xs text-burgundy/75 mt-0.5">Bisa dipakai kapan saja saat kamu butuh teman cerita atau penyemangat.</p>
+                            </div>
+                            <span class="coupon-stamp shrink-0 px-2.5 py-1 rounded-md border-2 border-dustyrose text-dustyrose text-[10px] font-bold uppercase tracking-wider">Diklaim</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. INTERACTIVE 5-CANDLE BIRTHDAY CAKE -->
+        <section id="kue" class="py-16 sm:py-24 reveal">
+            <div class="glass max-w-2xl mx-auto rounded-[2rem] p-7 sm:p-12 text-center">
+                <p class="font-script text-3xl sm:text-4xl text-dustyrose mb-1">Make a Wish</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-burgundy mb-2">Tiup Lilin Ulang Tahunmu</h2>
+                <p class="text-xs sm:text-sm text-burgundy/75 mb-10">
+                    Pejamkan mata sebentar, ucapkan harapan terbaikmu, lalu klik tombol di bawah untuk meniup lilin.
+                </p>
+
+                <!-- Cake Illustration -->
+                <div class="relative w-64 sm:w-72 mx-auto pt-12 pb-4 select-none">
+                    <!-- 5 Candles -->
+                    <div class="flex justify-center items-end gap-5 sm:gap-6 mb-1 relative z-10">
+                        <div class="relative w-3 h-11 rounded-t-md bg-gradient-to-b from-cream to-rosegold shadow-sm">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="relative w-3 h-13 rounded-t-md bg-gradient-to-b from-cream to-dustyrose shadow-sm">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="relative w-3.5 h-14 rounded-t-md bg-gradient-to-b from-cream to-burgundy shadow-sm">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="relative w-3 h-13 rounded-t-md bg-gradient-to-b from-cream to-dustyrose shadow-sm">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                        <div class="relative w-3 h-11 rounded-t-md bg-gradient-to-b from-cream to-rosegold shadow-sm">
+                            <div class="flame"></div>
+                            <div class="smoke"></div>
+                        </div>
+                    </div>
+
+                    <!-- Top Tier -->
+                    <div class="w-48 sm:w-56 h-14 mx-auto rounded-t-2xl bg-gradient-to-r from-[#f8c8d8] via-[#fce4ec] to-[#f8c8d8] border-b-4 border-rosegold/50 shadow-sm relative">
+                        <div class="flex justify-around px-3 pt-1">
+                            <span class="w-3 h-4 rounded-b-full bg-cream/90"></span>
+                            <span class="w-3 h-5 rounded-b-full bg-cream/90"></span>
+                            <span class="w-3 h-3.5 rounded-b-full bg-cream/90"></span>
+                            <span class="w-3 h-5 rounded-b-full bg-cream/90"></span>
+                            <span class="w-3 h-4 rounded-b-full bg-cream/90"></span>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Tier -->
+                    <div class="w-60 sm:w-68 h-16 mx-auto rounded-b-2xl bg-gradient-to-r from-[#e6a4b4] via-[#f4c2d0] to-[#e6a4b4] shadow-md flex items-center justify-center">
+                        <span class="font-script text-2xl text-burgundy">Happy Birthday ✨</span>
+                    </div>
+
+                    <!-- Cake Plate -->
+                    <div class="w-64 sm:w-72 h-3 mx-auto mt-1 rounded-full bg-white/80 shadow"></div>
+                </div>
+
+                <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                    <button id="blow-btn" onclick="blowCandles()" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-dustyrose to-burgundy text-cream font-medium text-sm shadow-lg hover:brightness-110 transition-all cursor-pointer">
+                        🌬️ Tiup Semua Lilin
+                    </button>
+                    <button id="relight-btn" onclick="relightCandles()" class="hidden px-6 py-3.5 rounded-full bg-white/85 text-burgundy font-medium text-sm border border-rosegold/40 hover:bg-white transition-all cursor-pointer">
+                        🔥 Nyalakan Lagi
+                    </button>
+                </div>
+
+                <p id="wish-celebration-msg" class="mt-6 text-sm sm:text-base font-medium text-burgundy min-h-[28px]"></p>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center pt-8 pb-4 text-xs text-burgundy/65">
+            <p>Dibuat dengan penuh cinta untuk <span class="js-partner-name font-semibold">Sayangku</span> • <span class="js-sender-name">Pasanganmu</span></p>
+        </footer>
+    </main>
+
+    <script>
+        /* =========================================================
+           0A. KONFIGURASI FOTO & VIDEO PERMANEN (FALLBACK SVG AMAN)
+           Ganti path ke file lokal (mis. 'media/hero.jpg') atau URL
+           ========================================================= */
+        const FALLBACK_HERO_SVG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+                <defs>
+                    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fce4ec"/>
+                        <stop offset="100%" stop-color="#f3c6d5"/>
+                    </linearGradient>
+                </defs>
+                <rect width="600" height="800" fill="url(#g1)"/>
+                <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#6d3b47" font-family="Georgia, serif" font-size="34">Foto Favorit Kita</text>
+                <text x="50%" y="53%" dominant-baseline="middle" text-anchor="middle" fill="#b56576" font-family="sans-serif" font-size="18">Atur heroPhoto di MEDIA_CONFIG</text>
+            </svg>
+        `);
+
+        function makeFallbackCardSvg(title, subtitle = "MEDIA_CONFIG") {
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                    <rect width="600" height="600" fill="#f8d7e3"/>
+                    <text x="50%" y="47%" dominant-baseline="middle" text-anchor="middle" fill="#6d3b47" font-family="Georgia, serif" font-size="30">${title}</text>
+                    <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#b56576" font-family="sans-serif" font-size="16">${subtitle}</text>
+                </svg>
+            `);
+        }
+
+        function makeFallbackPosterSvg(title) {
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+                <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+                    <rect width="800" height="450" fill="#fce4ec"/>
+                    <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" fill="#6d3b47" font-family="Georgia, serif" font-size="32">${title}</text>
+                    <text x="50%" y="57%" dominant-baseline="middle" text-anchor="middle" fill="#b56576" font-family="sans-serif" font-size="18">Kenangan Kita Berdua</text>
+                </svg>
+            `);
+        }
+
+        const MEDIA_CONFIG = {
+            heroPhoto: 'media/hero.jpeg',
+            polaroids: [
+                {
+                    src: 'media/fotoberdua.jpeg',
+                    caption: 'Momen Pertama Kita'
+                },
+                {
+                    src: 'media/kenangan-2.jpeg',
+                    caption: 'Tawa Favoritku'
+                },
+                {
+                    src: 'media/kenangan-3.jpeg',
+                    caption: 'Kencan Sederhana'
+                },
+                {
+                    src: 'media/kenangan-4.jpeg',
+                    caption: 'Hari Tak Terlupakan'
+                }
+            ],
+            videos: [
+                {
+                    src: 'media/videokita.mp4',
+                    poster: makeFallbackPosterSvg('Video Kenangan 1'),
+                    title: 'Cuplikan Hari Bahagia Kita',
+                    desc: 'Potongan tawa dan cerita terbaik kita berdua.'
+                },
+                {
+                    src: 'media/videobahagia.mp4',
+                    poster: makeFallbackPosterSvg('Video Kenangan 2'),
+                    title: 'Langkah Kecil Menuju Selamanya',
+                    desc: 'Setiap detik bersamamu selalu ingin kuulang lagi.'
+                }
+            ]
+        };
+
+        function applyPermanentMedia() {
+            const heroImg = document.getElementById('hero-photo-img');
+            if (heroImg) {
+                heroImg.onerror = function () {
+                    this.onerror = null;
+                    this.src = FALLBACK_HERO_SVG;
+                };
+                heroImg.src = MEDIA_CONFIG.heroPhoto || FALLBACK_HERO_SVG;
+            }
+
+            MEDIA_CONFIG.polaroids.forEach((item, idx) => {
+                const img = document.getElementById(`p${idx + 1}-img`);
+                const cap = document.getElementById(`p${idx + 1}-caption`);
+                const fallbackSrc = makeFallbackCardSvg(item.caption || `Kenangan ${idx + 1}`);
+
+                if (img) {
+                    img.alt = item.caption || `Kenangan ${idx + 1}`;
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = fallbackSrc;
+                    };
+                    img.src = item.src || fallbackSrc;
+                }
+                if (cap && item.caption) {
+                    cap.textContent = item.caption;
+                }
+            });
+
+            MEDIA_CONFIG.videos.forEach((vidItem, idx) => {
+                const videoEl = document.getElementById(`vid-${idx + 1}`);
+                const titleEl = document.getElementById(`vid-${idx + 1}-title`);
+                const descEl = document.getElementById(`vid-${idx + 1}-desc`);
+
+                if (titleEl && vidItem.title) titleEl.textContent = vidItem.title;
+                if (descEl && vidItem.desc) descEl.textContent = vidItem.desc;
+
+                if (videoEl) {
+                    videoEl.poster = vidItem.poster || makeFallbackPosterSvg(vidItem.title || `Video ${idx + 1}`);
+                    if (vidItem.src) {
+                        videoEl.src = vidItem.src;
+                        videoEl.load();
+                    }
+                    videoEl.addEventListener('error', () => {
+                        console.warn(`Video #${idx + 1} gagal dimuat. Cek path & codec H.264/AAC:`, vidItem.src);
+                    }, { once: true });
+                }
+            });
+        }
+
+        /* =========================================================
+           0B. KONFIGURASI PLAYLIST AUDIO LOKAL
+           Masukkan daftar file audio (.mp3 / .m4a / .ogg) milikmu
+           ========================================================= */
+        const AUDIO_CONFIG = {
+            volume: 0.55,
+            playlist: [
+                {
+                    title: 'Lagu Kenangan 1',
+                    subtitle: 'Playlist Lokal • Track 1',
+                    src: 'media/lagu1.mp3'
+                },
+                {
+                    title: 'Lagu Kenangan 2',
+                    subtitle: 'Playlist Lokal • Track 2',
+                    src: 'media/lagu2.mp3'
+                },
+            ]
+        };
+
+        const bgAudio = document.getElementById('bg-audio');
+        let currentTrackIdx = 0;
+        let isPlaying = false;
+        let isMuted = false;
+
+        function updateMusicUI(customStatus = null) {
+            const track = AUDIO_CONFIG.playlist[currentTrackIdx] || {
+                title: 'Belum Ada Lagu',
+                subtitle: 'Cek AUDIO_CONFIG'
+            };
+
+            const titleEl = document.getElementById('track-title');
+            const statusEl = document.getElementById('music-status');
+            const playIcon = document.getElementById('icon-play');
+            const pauseIcon = document.getElementById('icon-pause');
+            const vinylDisc = document.getElementById('vinyl-disc');
+            const eqBars = document.getElementById('eq-bars');
+
+            if (titleEl) titleEl.textContent = track.title;
+            if (statusEl) {
+                statusEl.textContent = customStatus
+                    ? customStatus
+                    : (isPlaying ? `${track.subtitle} • Diputar` : `${track.subtitle} • Jeda`);
+            }
+
+            if (playIcon && pauseIcon) {
+                playIcon.classList.toggle('hidden', isPlaying);
+                pauseIcon.classList.toggle('hidden', !isPlaying);
+            }
+            if (vinylDisc) vinylDisc.classList.toggle('vinyl-spinning', isPlaying);
+            if (eqBars) eqBars.classList.toggle('eq-playing', isPlaying);
+        }
+
+        function loadPlaylistTrack(index, autoPlay = false) {
+            if (!AUDIO_CONFIG.playlist.length) return;
+            currentTrackIdx = (index + AUDIO_CONFIG.playlist.length) % AUDIO_CONFIG.playlist.length;
+            const track = AUDIO_CONFIG.playlist[currentTrackIdx];
+
+            if (bgAudio) {
+                bgAudio.src = track.src || '';
+                bgAudio.volume = AUDIO_CONFIG.volume;
+                bgAudio.muted = isMuted;
+                if (track.src) bgAudio.load();
+            }
+
+            updateMusicUI();
+            if (autoPlay) startMusic();
+        }
+
+        function startMusic() {
+            if (!bgAudio || !AUDIO_CONFIG.playlist.length) return;
+            const currentTrack = AUDIO_CONFIG.playlist[currentTrackIdx];
+            if (!currentTrack || !currentTrack.src) {
+                updateMusicUI('Path lagu kosong');
+                return;
+            }
+            if (!bgAudio.getAttribute('src')) {
+                loadPlaylistTrack(currentTrackIdx, false);
+            }
+
+            bgAudio.play().then(() => {
+                isPlaying = true;
+                updateMusicUI();
+            }).catch((err) => {
+                isPlaying = false;
+                updateMusicUI('Klik Play untuk memutar');
+                console.warn('Audio belum dapat diputar:', err);
+            });
+        }
+
+        function stopMusic() {
+            if (bgAudio) bgAudio.pause();
+            isPlaying = false;
+            updateMusicUI();
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                stopMusic();
+            } else {
+                startMusic();
+            }
+        }
+
+        function switchTrack() {
+            loadPlaylistTrack(currentTrackIdx + 1, isPlaying);
+        }
+
+        function toggleMute() {
+            isMuted = !isMuted;
+            if (bgAudio) bgAudio.muted = isMuted;
+
+            const volOn = document.getElementById('icon-vol-on');
+            const volOff = document.getElementById('icon-vol-off');
+            if (volOn) volOn.classList.toggle('hidden', isMuted);
+            if (volOff) volOff.classList.toggle('hidden', !isMuted);
+        }
+
+        if (bgAudio) {
+            bgAudio.addEventListener('ended', () => {
+                loadPlaylistTrack(currentTrackIdx + 1, true);
+            });
+            bgAudio.addEventListener('error', () => {
+                isPlaying = false;
+                updateMusicUI('File audio tidak ditemukan');
+                console.warn('Gagal memuat file audio:', bgAudio.src);
+            });
+        }
+
+        /* =========================================================
+           1. PERSONALIZATION (localStorage)
+           ========================================================= */
+        const STORAGE_KEY = 'birthday_surprise_v2_data';
+        const defaultData = {
+            partner: 'Sayang',
+            sender: 'Pasanganmu'
+        };
+
+        function loadData() {
+            try {
+                return { ...defaultData, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') };
+            } catch {
+                return { ...defaultData };
+            }
+        }
+
+        let appData = loadData();
+
+        function applyPersonalization() {
+            document.querySelectorAll('.js-partner-name').forEach(el => el.textContent = appData.partner);
+            document.querySelectorAll('.js-sender-name').forEach(el => el.textContent = appData.sender);
+        }
+
+        function openSettings() {
+            document.getElementById('input-partner').value = appData.partner;
+            document.getElementById('input-sender').value = appData.sender;
+            const modal = document.getElementById('settings-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSettings() {
+            const modal = document.getElementById('settings-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function saveSettings() {
+            appData.partner = document.getElementById('input-partner').value.trim() || 'Sayang';
+            appData.sender = document.getElementById('input-sender').value.trim() || 'Pasanganmu';
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            applyPersonalization();
+            closeSettings();
+        }
+
+        /* =========================================================
+           2. OPENING OVERLAY
+           ========================================================= */
+        document.getElementById('open-surprise-btn').addEventListener('click', () => {
+            const overlay = document.getElementById('opening-overlay');
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => overlay.remove(), 1000);
+            startMusic();
+            spawnConfetti(32);
+        });
+
+        /* =========================================================
+           3. LIGHTBOX (FOTO & VIDEO PERMANEN)
+           ========================================================= */
+        function openMediaLightbox(type, src, caption, poster = '') {
+            if (!src) return;
+            const modal = document.getElementById('lightbox-modal');
+            const imgEl = document.getElementById('lightbox-img');
+            const vidEl = document.getElementById('lightbox-video');
+            const capEl = document.getElementById('lightbox-caption');
+
+            capEl.textContent = caption || '';
+
+            if (type === 'video') {
+                imgEl.classList.add('hidden');
+                imgEl.removeAttribute('src');
+                vidEl.classList.remove('hidden');
+                if (poster) vidEl.poster = poster;
+                vidEl.src = src;
+                vidEl.load();
+            } else {
+                vidEl.pause();
+                vidEl.classList.add('hidden');
+                vidEl.removeAttribute('src');
+                imgEl.classList.remove('hidden');
+                imgEl.src = src;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            const vidEl = document.getElementById('lightbox-video');
+            vidEl.pause();
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================
+           4. INTERACTIVE LOVE LETTER
+           ========================================================= */
+        function toggleLetter() {
+            const card = document.getElementById('letter-card');
+            const icon = document.getElementById('envelope-icon');
+            const hint = document.getElementById('letter-hint');
+            const isOpen = card.classList.toggle('letter-open');
+
+            if (isOpen) {
+                icon.textContent = '💝';
+                icon.classList.add('scale-110');
+                hint.textContent = 'Klik lagi untuk melipat surat';
+            } else {
+                icon.textContent = '💌';
+                icon.classList.remove('scale-110');
+                hint.textContent = 'Klik amplop ini untuk membuka segel & membaca suratnya';
+            }
+        }
+
+        /* =========================================================
+           5. WISH JAR & LOVE COUPONS
+           ========================================================= */
+        const WISHES = [
+            "Semoga di usia baru ini, setiap langkahmu dipenuhi keberkahan dan kabar baik yang tak terduga.",
+            "Terima kasih sudah menjadi alasan paling hangat untuk pulang. Aku sayang kamu, hari ini dan seterusnya.",
+            "Semoga semua lelahmu terbayar lunas dengan tawa yang lebih panjang dan mimpi yang satu per satu terwujud.",
+            "Kamu berhak atas segala hal indah di dunia ini—termasuk kebahagiaan yang tenang dan cinta yang tulus.",
+            "Di mana pun dan kapan pun, aku selalu bangga melihatmu tumbuh menjadi pribadi yang luar biasa."
+        ];
+
+        let lastWishIdx = -1;
+
+        function pullWish() {
+            const jar = document.getElementById('wish-jar');
+            const display = document.getElementById('wish-display');
+
+            jar.classList.remove('jar-shaking');
+            void jar.offsetWidth;
+            jar.classList.add('jar-shaking');
+
+            let idx;
+            do {
+                idx = Math.floor(Math.random() * WISHES.length);
+            } while (idx === lastWishIdx && WISHES.length > 1);
+            lastWishIdx = idx;
+
+            display.style.opacity = '0';
+            setTimeout(() => {
+                display.textContent = `“${WISHES[idx]}”`;
+                display.style.opacity = '1';
+                display.classList.add('transition-opacity', 'duration-300');
+            }, 180);
+        }
+
+        function toggleCoupon(cardEl) {
+            cardEl.classList.toggle('claimed');
+        }
+
+        /* =========================================================
+           6. INTERACTIVE 5-CANDLE BIRTHDAY CAKE & CONFETTI
+           ========================================================= */
+        function blowCandles() {
+            const flames = document.querySelectorAll('.flame');
+            const smokes = document.querySelectorAll('.smoke');
+            const blowBtn = document.getElementById('blow-btn');
+            const relightBtn = document.getElementById('relight-btn');
+            const msg = document.getElementById('wish-celebration-msg');
+
+            flames.forEach(f => f.classList.add('extinguished'));
+            smokes.forEach((s, idx) => {
+                s.classList.remove('puff');
+                void s.offsetWidth;
+                setTimeout(() => s.classList.add('puff'), idx * 80);
+            });
+
+            blowBtn.classList.add('hidden');
+            relightBtn.classList.remove('hidden');
+            msg.textContent = `🎉 Selamat ulang tahun, ${appData.partner}! Semoga semua harapanmu terkabul! ✨`;
+            spawnConfetti(85);
+        }
+
+        function relightCandles() {
+            const flames = document.querySelectorAll('.flame');
+            const blowBtn = document.getElementById('blow-btn');
+            const relightBtn = document.getElementById('relight-btn');
+            const msg = document.getElementById('wish-celebration-msg');
+
+            flames.forEach(f => f.classList.remove('extinguished'));
+            blowBtn.classList.remove('hidden');
+            relightBtn.classList.add('hidden');
+            msg.textContent = '';
+        }
+
+        function spawnConfetti(count = 60) {
+            const colors = ['#b56576', '#d4a373', '#f48fb1', '#ffd166', '#6d3b47', '#ff8fab'];
+            for (let i = 0; i < count; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti';
+                const size = Math.random() * 9 + 6;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * (Math.random() > 0.5 ? 0.6 : 1)}px`;
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = `${Math.random() * 2.2 + 2.2}s`;
+                piece.style.animationDelay = `${Math.random() * 0.4}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 5000);
+            }
+        }
+
+        /* =========================================================
+           7. SCROLL REVEAL & BACKGROUND PARTICLES
+           ========================================================= */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        function createParticles() {
+            const total = window.innerWidth < 640 ? 18 : 32;
+            particles = Array.from({ length: total }, () => ({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                size: Math.random() * 10 + 6,
+                speedY: Math.random() * 0.6 + 0.25,
+                speedX: (Math.random() - 0.5) * 0.4,
+                alpha: Math.random() * 0.22 + 0.08,
+                isHeart: Math.random() > 0.45
+            }));
+        }
+
+        function drawHeart(x, y, size, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(size / 16, size / 16);
+            ctx.beginPath();
+            ctx.moveTo(0, 4);
+            ctx.bezierCurveTo(0, -2, -8, -6, -8, 1);
+            ctx.bezierCurveTo(-8, 6, 0, 10, 0, 14);
+            ctx.bezierCurveTo(0, 10, 8, 6, 8, 1);
+            ctx.bezierCurveTo(8, -6, 0, -2, 0, 4);
+            ctx.fillStyle = `rgba(181, 101, 118, ${alpha})`;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.y -= p.speedY;
+                p.x += p.speedX;
+                if (p.y < -25) {
+                    p.y = canvas.height + 25;
+                    p.x = Math.random() * canvas.width;
+                }
+                if (p.isHeart) {
+                    drawHeart(p.x, p.y, p.size, p.alpha);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(212, 163, 115, ${p.alpha * 0.8})`;
+                    ctx.fill();
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            createParticles();
+        });
+
+        /* Init */
+        applyPersonalization();
+        applyPermanentMedia();
+        loadPlaylistTrack(0, false);
+        resizeCanvas();
+        createParticles();
+        animateParticles();
+    </script>
+</body>
+</html>
